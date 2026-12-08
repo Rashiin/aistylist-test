@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>پرو روی مدل ثابت</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap">
+<style>
+/* Layout: a catalog proof sheet. Each set is a row of product swatches on the side and the generated looks as tall studio frames. */
+:root{
+  --bg:#eeedf0;
+  --paper:#f8f7f9;
+  --ink:#1c1b20;
+  --muted:#66646d;
+  --line:#d6d4db;
+  --accent:#1d6b5b;
+  --ok:#1d7a4c; --ok-bg:#dcefe4;
+  --warn:#9a5a0a; --warn-bg:#f6e8d2;
+  --bad:#a3302a; --bad-bg:#f5dcda;
+  --font-body:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17161a;--paper:#211f25;--ink:#ecebef;--muted:#a19fa8;--line:#36343c;--accent:#5fc2a8;
+  --ok:#7fd6a6;--ok-bg:#1f3a2c;--warn:#f0b866;--warn-bg:#3d2f19;--bad:#f09a93;--bad-bg:#432422;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17161a;--paper:#211f25;--ink:#ecebef;--muted:#a19fa8;--line:#36343c;--accent:#5fc2a8;
+  --ok:#7fd6a6;--ok-bg:#1f3a2c;--warn:#f0b866;--warn-bg:#3d2f19;--bad:#f09a93;--bad-bg:#432422;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.9;direction:rtl}
+.wrap{max-width:1080px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.4}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800}
+h2{font-size:24px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+p{margin:0;max-width:65ch}
+.eyebrow{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.02em}
+.lede{color:var(--muted);font-size:18px}
+header{display:flex;flex-direction:column;gap:14px}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.steps li::before{counter-increment:s;content:counter(s,persian);font-weight:800;color:var(--accent);font-size:20px}
+.steps b{font-weight:700}
+.steps span{color:var(--muted);font-size:14px;line-height:1.8}
+
+section{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:6px}
+
+.set{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+.products figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.products img{aspect-ratio:1/1;object-fit:contain;width:100%;padding:6px;box-sizing:border-box}
+.products figcaption{font-size:12px;color:#55535c;text-align:center;padding:4px 4px 6px;background:#fff}
+.products .label{grid-column:1/-1;font-size:13px;color:var(--muted);font-weight:500}
+
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.look{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.look button{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e9e8ea}
+.look button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.look img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.look figcaption{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.8}
+.tag{align-self:flex-start;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px}
+.tag.ok{color:var(--ok);background:var(--ok-bg)}
+.tag.warn{color:var(--warn);background:var(--warn-bg)}
+.tag.bad{color:var(--bad);background:var(--bad-bg)}
+.look .try{font-size:12px;color:var(--muted)}
+
+.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.finding{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.finding p{color:var(--muted);font-size:15px}
+.finding.key{border-color:var(--accent)}
+
+.next{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.next p{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+
+dialog{border:none;padding:0;background:transparent;max-width:min(92vw,700px)}
+dialog::backdrop{background:rgba(10,10,12,.82)}
+dialog img{display:block;max-height:88vh;width:auto;max-width:100%;border-radius:10px;margin:auto}
+dialog form{text-align:center;margin-top:10px}
+dialog button{font:inherit;color:#fff;background:transparent;border:1px solid #888;border-radius:999px;padding:4px 18px;cursor:pointer}
+
+@media (max-width:820px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .set{grid-template-columns:minmax(0,1fr)}
+  .products{position:static;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .products .label{grid-column:1/-1}
+  .findings{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:460px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .looks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">AIStylist · تست روش جدید</div>
+    <h1>پرو روی مدل ثابت سایت، بدون سرور گرافیکی</h1>
+    <p class="lede">این تست با چند محصول نمونه انجام شده تا ببینیم وقتی لباس با هوش مصنوعی روی یک مدل ثابت پوشیده می‌شه، درست می‌شینه یا نه. همه‌ی عکس‌های پایین بدون هیچ دستکاری بعدی، همون خروجی مدل هستن، حتی اونایی که ایراد داشتن.</p>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>روند کار در سایت</h2>
+      <p class="lede" style="font-size:16px">عکس هر ست فقط یک بار ساخته می‌شه و بعد برای همه‌ی کاربرها همون لحظه باز می‌شه.</p>
+    </div>
+    <ol class="steps">
+      <li><b>محصول اضافه می‌شه</b><span>عکس محصول و یک توضیح کوتاه از جزئیات مهمش، مثل نوع یقه یا بند کمر.</span></li>
+      <li><b>روی مدل ساخته می‌شه</b><span>کل ست با هم روی مدل ثابت پوشیده می‌شه و چند نسخه ساخته می‌شه.</span></li>
+      <li><b>تأیید در پنل</b><span>بهترین نسخه انتخاب می‌شه و هیچ عکسی بدون تأیید روی سایت نمی‌ره.</span></li>
+      <li><b>نمایش فوری</b><span>کاربر ست رو بدون انتظار و بدون هزینه‌ی هر بار ساخت می‌بینه.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>مدل ثابت</h2>
+      <p>این مدل خودش با هوش مصنوعی ساخته شده و عکس هیچ آدم واقعی‌ای نیست. همه‌ی ست‌ها روی همین آدم، با همین ژست و نور ساخته شدن.</p>
+    </div>
+    <div class="looks">
+      <figure class="look">
+        <button type="button" data-full="img/model_base.webp" aria-label="بزرگ‌کردن عکس مدل پایه"><img src="img/model_base.webp" alt="مدل مرد با تیشرت سفید و شلوار طوسی روی زمینه‌ی خاکستری" loading="lazy"></button>
+        <figcaption><span class="tag ok">مدل پایه</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">ست ۱ · دو نسخه</div>
+      <h2>پیراهن سبز، شلوار مشکی، لوفر و کیف</h2>
+    </div>
+    <div class="set">
+      <div class="products">
+        <div class="label">محصول‌ها</div>
+        <figure><img src="img/p_shirt.jpg" alt="پیراهن سبز"><figcaption>پیراهن</figcaption></figure>
+        <figure><img src="img/p_trousers.jpg" alt="شلوار مشکی بنددار"><figcaption>شلوار</figcaption></figure>
+        <figure><img src="img/p_loafers.jpg" alt="لوفر جیر"><figcaption>لوفر</figcaption></figure>
+        <figure><img src="img/p_bag.jpg" alt="کیف چرم مشکی"><figcaption>کیف</figcaption></figure>
+      </div>
+      <div class="looks">
+        <figure class="look">
+          <button type="button" data-full="img/set1_try1.webp" aria-label="بزرگ‌کردن ست ۱ نسخه‌ی اول"><img src="img/set1_try1.webp" alt="مدل با پیراهن سبز، شلوار مشکی و کیف مشکی" loading="lazy"></button>
+          <figcaption>
+            <span class="try">نسخه‌ی اول</span>
+            <span class="tag warn">کیف شکلش عوض شده</span>
+            <span>پیراهن، شلوار بنددار و کفش درست نشستن. کیف به‌جای حالت افقی، ایستاده و با دسته‌ی بالا ساخته شده.</span>
+          </figcaption>
+        </figure>
+        <figure class="look">
+          <button type="button" data-full="img/set1_try2.webp" aria-label="بزرگ‌کردن ست ۱ نسخه‌ی دوم"><img src="img/set1_try2.webp" alt="مدل با پیراهن سبز، شلوار مشکی و کیف مشکی، نسخه‌ی دوم" loading="lazy"></button>
+          <figcaption>
+            <span class="try">نسخه‌ی دوم</span>
+            <span class="tag ok">قابل انتشار</span>
+            <span>زیپ و پلاک کیف به اصل نزدیک‌تره. بافت پیراهن کمی رگه‌دار شده که در زوم دیده می‌شه.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="eyebrow">ست ۲ · سه نسخه</div>
+      <h2>کت سفید دوطرفه روی پیراهن سبز</h2>
+      <p>این ست سخت‌تره، چون سه لایه لباس روی هم هست و کت باید دکمه‌ها و رگه‌های ریزش رو حفظ کنه.</p>
+    </div>
+    <div class="set">
+      <div class="products">
+        <div class="label">محصول‌ها</div>
+        <figure><img src="img/p_blazer.jpg" alt="کت سفید دوطرفه"><figcaption>کت</figcaption></figure>
+        <figure><img src="img/p_shirt.jpg" alt="پیراهن سبز"><figcaption>پیراهن</figcaption></figure>
+        <figure><img src="img/p_trousers.jpg" alt="شلوار مشکی بنددار"><figcaption>شلوار</figcaption></figure>
+        <figure><img src="img/p_loafers.jpg" alt="لوفر جیر"><figcaption>لوفر</figcaption></figure>
+      </div>
+      <div class="looks">
+        <figure class="look">
+          <button type="button" data-full="img/set2_try1.webp" aria-label="بزرگ‌کردن ست ۲ نسخه‌ی اول"><img src="img/set2_try1.webp" alt="مدل با کت سفید و شلوار مشکی بدون بند" loading="lazy"></button>
+          <figcaption>
+            <span class="try">نسخه‌ی اول</span>
+            <span class="tag bad">بند شلوار حذف شد</span>
+            <span>کت عالیه: شش دکمه، یقه‌ی تیز و رگه‌ها. ولی شلوار ساده و رسمی شده.</span>
+          </figcaption>
+        </figure>
+        <figure class="look">
+          <button type="button" data-full="img/set2_try2_sameprompt.webp" aria-label="بزرگ‌کردن ست ۲ نسخه‌ی دوم"><img src="img/set2_try2_sameprompt.webp" alt="مدل با کت سفید، شلوار باز هم بدون بند" loading="lazy"></button>
+          <figcaption>
+            <span class="try">نسخه‌ی دوم، همون دستور</span>
+            <span class="tag bad">باز هم حذف شد</span>
+            <span>یعنی اتفاقی نیست. وقتی جزئیات گفته نشه، مدل محصول رو ساده می‌کنه.</span>
+          </figcaption>
+        </figure>
+        <figure class="look">
+          <button type="button" data-full="img/set2_try3_detailprompt.webp" aria-label="بزرگ‌کردن ست ۲ نسخه‌ی سوم"><img src="img/set2_try3_detailprompt.webp" alt="مدل با کت سفید و شلوار مشکی بنددار با پیلی" loading="lazy"></button>
+          <figcaption>
+            <span class="try">نسخه‌ی سوم، با توضیح جزئیات</span>
+            <span class="tag ok">درست شد</span>
+            <span>بند با سرهای نقره‌ای، پیلی جلو و لبه‌ی برگردون برگشتن. بافت پیراهن هم صاف شد.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>نتیجه‌ی تست</h2></div>
+    <div class="findings">
+      <div class="finding key"><h3>لباس پوشیده می‌شه، نه چسبونده</h3><p>چین کمر و آستین، سایه‌ی کت و یقه‌ی پیراهن زیر کت طبیعی درمیاد. ایراد تست قبلی که لباس روی مدل بی‌حالت بود، اینجا دیده نشد.</p></div>
+      <div class="finding key"><h3>صورت و بدن مدل ثابت می‌مونه</h3><p>در هر شش عکس همون آدم با همون ژست و نوره. این برای سایت مهمه چون همه‌ی ست‌ها کنار هم یکدست دیده می‌شن.</p></div>
+      <div class="finding"><h3>هر محصول یک توضیح کوتاه لازم داره</h3><p>بدون توضیح، جزئیاتی مثل بند شلوار حذف می‌شد. با یک خط توضیح درست شد. این توضیح رو سیستم می‌تونه خودش از عکس محصول دربیاره و ادمین فقط اگه لازم بود ویرایش کنه.</p></div>
+      <div class="finding"><h3>اکسسوری‌های شکل‌خاص حساس‌ترن</h3><p>کیف در هر دو نسخه کمی با اصل فرق داشت. برای کیف، عینک، انگشتر و گردنبند، اضافه کردن اکسسوری در یک مرحله‌ی جدا دقیق‌تره.</p></div>
+    </div>
+  </section>
+
+  <section class="next">
+    <h2>قدم بعدی</h2>
+    <p>این تست روی محصولات نمونه بود. اگه نتیجه به نظرتون قابل قبوله، همین کار رو روی محصولات واقعی سایت تکرار می‌کنم، هم زنانه و هم مردانه، و این بار اکسسوری‌هایی مثل انگشتر، دستبند، گوشواره، شال و روسری رو جدا تست می‌کنم تا مطمئن بشیم اون‌ها هم دقیق درمیان.</p>
+  </section>
+
+  <footer>تهیه‌شده برای AIStylist · محصولات این صفحه نمونه‌ی تست هستن و مال کاتالوگ سایت نیستن.</footer>
+</div>
+
+<dialog id="zoom" aria-label="نمایش بزرگ عکس">
+  <img id="zoom-img" alt="">
+  <form method="dialog"><button type="submit">بستن</button></form>
+</dialog>
+<script>
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zoom-img');
+document.querySelectorAll('.look button').forEach(b=>b.addEventListener('click',()=>{
+  zi.src=b.dataset.full; zi.alt=b.querySelector('img').alt;
+  if(dlg.showModal) dlg.showModal();
+}));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
